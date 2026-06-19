@@ -1,0 +1,336 @@
+<Application x:Class="DesktopAssistant.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DesktopAssistant"
+             xmlns:helpers="clr-namespace:DesktopAssistant.Helpers"
+             Startup="Application_Startup"
+             Exit="Application_Exit">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 日间主题 -->
+                <ResourceDictionary>
+                    <!-- 基础颜色 -->
+                    <Color x:Key="BgColor">#FFFFFF</Color>
+                    <Color x:Key="BgSecondaryColor">#FAFAFA</Color>
+                    <Color x:Key="BgTertiaryColor">#F5F5F5</Color>
+                    <Color x:Key="TextColor">#1F1F1F</Color>
+                    <Color x:Key="TextSecondaryColor">#666666</Color>
+                    <Color x:Key="TextMutedColor">#999999</Color>
+                    <Color x:Key="BorderColor">#EEEEEE</Color>
+                    <Color x:Key="ShadowColor">#1A000000</Color>
+                    <Color x:Key="HoverColor">#F7F7F7</Color>
+                    <Color x:Key="SelectedColor">#EEF3FF</Color>
+                    <Color x:Key="AccentColor">#4A90E2</Color>
+
+                    <!-- 画刷 -->
+                    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
+                    <SolidColorBrush x:Key="BgSecondaryBrush" Color="{StaticResource BgSecondaryColor}"/>
+                    <SolidColorBrush x:Key="BgTertiaryBrush" Color="{StaticResource BgTertiaryColor}"/>
+                    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+                    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+                    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+                    <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
+                    <SolidColorBrush x:Key="SelectedBrush" Color="{StaticResource SelectedColor}"/>
+                    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+
+                    <!-- 阴影 -->
+                    <DropShadowEffect x:Key="CardShadow" BlurRadius="20" ShadowDepth="4" Direction="270" Color="{StaticResource ShadowColor}" Opacity="0.18"/>
+
+                    <!-- 分类颜色 -->
+                    <SolidColorBrush x:Key="CategoryFolderBrush" Color="#4A90E2"/>
+                    <SolidColorBrush x:Key="CategoryDocBrush" Color="#7ED321"/>
+                    <SolidColorBrush x:Key="CategoryAppBrush" Color="#F5A623"/>
+                    <SolidColorBrush x:Key="CategoryRecentBrush" Color="#BD10E0"/>
+
+                    <!-- macOS 风格日间颜色 -->
+                    <SolidColorBrush x:Key="MacBgBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MacBorderBrush" Color="#D1D1D6"/>
+                    <SolidColorBrush x:Key="MacSidebarBrush" Color="#F5F5F7"/>
+                    <SolidColorBrush x:Key="MacCardBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MacToolbarBrush" Color="#FAFAFA"/>
+                    <SolidColorBrush x:Key="MacTextBrush" Color="#1D1D1F"/>
+                    <SolidColorBrush x:Key="MacTextSecondaryBrush" Color="#86868B"/>
+                    <SolidColorBrush x:Key="MacTextMutedBrush" Color="#86868B"/>
+                    <SolidColorBrush x:Key="MacHoverBrush" Color="#E8E8ED"/>
+                    <SolidColorBrush x:Key="MacSelectedBrush" Color="#D1D5DF"/>
+                    <SolidColorBrush x:Key="MacInputBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="MacAccentBrush" Color="#007AFF"/>
+                    <SolidColorBrush x:Key="MacDangerBrush" Color="#FF3B30"/>
+                    <SolidColorBrush x:Key="MacSuccessBrush" Color="#34C759"/>
+
+                    <!-- macOS 导航按钮样式 -->
+                    <Style x:Key="MacNavButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="{StaticResource MacTextBrush}"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="Margin" Value="0,2"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="{StaticResource MacHoverBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <Style x:Key="MacNavButtonActiveStyle" TargetType="Button" BasedOn="{StaticResource MacNavButtonStyle}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{StaticResource MacSelectedBrush}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- macOS 主按钮样式 -->
+                    <Style x:Key="MacPrimaryButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource MacAccentBrush}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="20,8"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- macOS 次要按钮样式 -->
+                    <Style x:Key="MacSecondaryButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource MacHoverBrush}"/>
+                        <Setter Property="Foreground" Value="{StaticResource MacTextBrush}"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,8"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="{StaticResource MacSelectedBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- macOS 操作按钮样式 -->
+                    <Style x:Key="MacActionButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource MacSelectedBrush}"/>
+                        <Setter Property="Foreground" Value="{StaticResource MacTextBrush}"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <!-- macOS 危险按钮样式 -->
+                    <Style x:Key="MacDangerButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="#FFEBEE"/>
+                        <Setter Property="Foreground" Value="{StaticResource MacDangerBrush}"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                                            CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Opacity" Value="0.8"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- 转换器 -->
+            <helpers:EmptyStringToVisibilityConverter x:Key="EmptyStringToVisibilityConverter"/>
+            <helpers:CategoryColorConverter x:Key="CategoryColorConverter"/>
+            <helpers:CategoryIconConverter x:Key="CategoryIconConverter"/>
+            <helpers:EmptyCollectionToVisibilityConverter x:Key="EmptyCollectionToVisibilityConverter"/>
+            <helpers:TodoBgConverter x:Key="TodoBgConverter"/>
+            <helpers:TodoCheckColorConverter x:Key="TodoCheckColorConverter"/>
+            <helpers:TodoCheckBgConverter x:Key="TodoCheckBgConverter"/>
+            <helpers:TodoTextColorConverter x:Key="TodoTextColorConverter"/>
+            <helpers:TodoStrikeConverter x:Key="TodoStrikeConverter"/>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <helpers:OpacityConverter x:Key="OpacityConverter"/>
+            <helpers:IntToDoubleConverter x:Key="IntToDoubleConverter"/>
+
+            <!-- macOS 风格滚动条按钮样式（仅用于内部，不显示箭头） -->
+            <Style x:Key="ScrollBarButtonStyle" TargetType="RepeatButton">
+                <Setter Property="Height" Value="0"/>
+                <Setter Property="Width" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RepeatButton">
+                            <Border Background="Transparent"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- macOS 风格滚动条 - 细、无箭头、圆角滑块 -->
+            <Style x:Key="MacScrollBar" TargetType="ScrollBar">
+                <Setter Property="Width" Value="8"/>
+                <Setter Property="MinWidth" Value="8"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid x:Name="RootGrid" Background="Transparent">
+                                <!-- 轨道 + 滑块（垂直方向） -->
+                                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageUpCommand" Style="{StaticResource ScrollBarButtonStyle}"/>
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb>
+                                            <Thumb.Style>
+                                                <Style TargetType="Thumb">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Thumb">
+                                                                <Border x:Name="thumbBorder"
+                                                                        Background="{DynamicResource TextMutedBrush}"
+                                                                        CornerRadius="4" Margin="1,0" Opacity="0.5"/>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter TargetName="thumbBorder" Property="Opacity" Value="0.75"/>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsDragging" Value="True">
+                                                                        <Setter TargetName="thumbBorder" Property="Opacity" Value="1"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Thumb.Style>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="ScrollBar.PageDownCommand" Style="{StaticResource ScrollBarButtonStyle}"/>
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Orientation" Value="Horizontal">
+                                    <Setter TargetName="RootGrid" Property="LayoutTransform">
+                                        <Setter.Value>
+                                            <RotateTransform Angle="90"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- 全局 ScrollViewer 样式（macOS 外观 + Windows 滚动逻辑） -->
+            <Style TargetType="ScrollViewer">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollViewer">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <ScrollContentPresenter Grid.Column="0" Grid.Row="0" />
+
+                                <ScrollBar x:Name="PART_VerticalScrollBar"
+                                           Grid.Column="1" Grid.Row="0"
+                                           Style="{StaticResource MacScrollBar}"
+                                           Value="{TemplateBinding VerticalOffset}"
+                                           Maximum="{TemplateBinding ScrollableHeight}"
+                                           ViewportSize="{TemplateBinding ViewportHeight}"
+                                           Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+
+                                <ScrollBar x:Name="PART_HorizontalScrollBar"
+                                           Grid.Column="0" Grid.Row="1"
+                                           Style="{StaticResource MacScrollBar}"
+                                           Orientation="Horizontal"
+                                           Value="{TemplateBinding HorizontalOffset}"
+                                           Maximum="{TemplateBinding ScrollableWidth}"
+                                           ViewportSize="{TemplateBinding ViewportWidth}"
+                                           Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

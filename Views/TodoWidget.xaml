@@ -1,0 +1,247 @@
+<Window x:Class="DesktopAssistant.Views.TodoWidget"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="今日待办"
+        Width="320"
+        Height="480"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False"
+        Topmost="True"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+
+    <Border x:Name="MainBorder" CornerRadius="16" Background="{DynamicResource BgBrush}" Opacity="0.95">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24" ShadowDepth="5" Direction="270" Color="{DynamicResource ShadowColor}" Opacity="0.3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 头部 -->
+            <Border x:Name="HeaderBorder" Grid.Row="0" CornerRadius="16,16,0,0" Background="{DynamicResource BgSecondaryBrush}">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="1" Direction="270" Color="{DynamicResource ShadowColor}" Opacity="0.1"/>
+                </Border.Effect>
+                <Grid Margin="20,16,16,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="今日待办"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextBrush}"/>
+                        <TextBlock x:Name="DateTextBlock"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Border Background="#E8F5E9" CornerRadius="10" Padding="8,3">
+                            <TextBlock FontSize="11" Foreground="#2E7D32">
+                                <Run x:Name="CompletedCountText" Text="0"/>
+                                <Run Text=" 完成"/>
+                            </TextBlock>
+                        </Border>
+                        <Border Background="#FFF3E0" CornerRadius="10" Padding="8,3" Margin="6,0,0,0">
+                            <TextBlock FontSize="11" Foreground="#E65100">
+                                <Run x:Name="RemainingCountText" Text="0"/>
+                                <Run Text=" 剩余"/>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 分隔线 -->
+            <Border x:Name="DividerBorder" Grid.Row="1" Height="1" Background="{DynamicResource BorderBrush}"/>
+
+            <!-- 待办列表 -->
+            <ScrollViewer Grid.Row="2"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Disabled"
+                         Padding="12,8">
+                <ItemsControl x:Name="TodoItemsControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="10" Margin="4,3" Padding="12,10"
+                                    Background="{Binding IsCompleted, Converter={StaticResource TodoBgConverter}}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                                            Width="22" Height="22"
+                                            CornerRadius="11"
+                                            BorderThickness="2"
+                                            BorderBrush="{Binding IsCompleted, Converter={StaticResource TodoCheckColorConverter}}"
+                                            Background="{Binding IsCompleted, Converter={StaticResource TodoCheckBgConverter}}"
+                                            Margin="0,0,10,0"
+                                            Cursor="Hand"
+                                            MouseLeftButtonDown="TodoCheck_Click">
+                                        <Path Visibility="{Binding IsCompleted, Converter={StaticResource BoolToVisibilityConverter}}"
+                                              Data="M3,8 L8,13 L17,4"
+                                              Stroke="White"
+                                              StrokeThickness="2"
+                                              Width="10" Height="8"
+                                              Stretch="Uniform"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Title}"
+                                               FontSize="13"
+                                               VerticalAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               Foreground="{Binding IsCompleted, Converter={StaticResource TodoTextColorConverter}}"
+                                               TextDecorations="{Binding IsCompleted, Converter={StaticResource TodoStrikeConverter}}"/>
+
+                                    <Button Grid.Column="2"
+                                            Width="24" Height="24"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Click="DeleteTodoButton_Click"
+                                            ToolTip="删除"
+                                            Cursor="Hand"
+                                            VerticalAlignment="Center"
+                                            Opacity="0.35"
+                                            Margin="6,0,0,0">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                                <Path Data="M5,5 L15,15 M15,5 L5,15"
+                                                                      Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.5"
+                                                                      Width="10" Height="10" Stretch="Uniform"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Opacity" Value="1"/>
+                                                        <Setter Property="Background" Value="#FFF0F0"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- 输入区 -->
+            <Border x:Name="InputBorder" Grid.Row="3"
+                    Background="{DynamicResource BgSecondaryBrush}"
+                    CornerRadius="0,0,16,16">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" ShadowDepth="-1" Direction="90" Color="{DynamicResource ShadowColor}" Opacity="0.1"/>
+                </Border.Effect>
+                <Border Margin="12,8,12,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Background="{DynamicResource BgTertiaryBrush}"
+                                CornerRadius="10"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsFocused, ElementName=NewTodoTextBox}" Value="True">
+                                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                            <Setter Property="BorderThickness" Value="2"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBox x:Name="NewTodoTextBox"
+                                     Height="38"
+                                     Padding="12,0"
+                                     FontSize="13"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     VerticalContentAlignment="Center"
+                                     Foreground="{DynamicResource TextBrush}"
+                                     KeyDown="NewTodoTextBox_KeyDown">
+                            </TextBox>
+                        </Border>
+
+                        <Button Grid.Column="1"
+                                Width="38" Height="38"
+                                Margin="8,0,0,0"
+                                Click="AddTodoButton_Click"
+                                Cursor="Hand"
+                                ToolTip="添加">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="BtnBorder"
+                                            Background="{DynamicResource AccentBrush}"
+                                            CornerRadius="10"
+                                            Width="38" Height="38">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="6" ShadowDepth="2" Direction="270" Color="{DynamicResource ShadowColor}" Opacity="0.2"/>
+                                        </Border.Effect>
+                                        <TextBlock Text="+" FontSize="20" FontWeight="Light"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,-1,0,0"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="BtnBorder" Property="Background" Value="#3A7BC8"/>
+                                            <Setter TargetName="BtnBorder" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="BtnBorder" Property="Background" Value="#2B6BB3"/>
+                                            <Setter TargetName="BtnBorder" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <ScaleTransform ScaleX="0.95" ScaleY="0.95"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <Button.RenderTransformOrigin>
+                                <Point X="0.5" Y="0.5"/>
+                            </Button.RenderTransformOrigin>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

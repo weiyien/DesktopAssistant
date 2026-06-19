@@ -1,0 +1,32 @@
+# 构建产物
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# 用户数据
+data/appdata.json
+data/*.json
+logs/
+*.log
+
+# Visual Studio / Rider
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+
+# 发布产物
+publish/
+*.zip
+*.exe
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.temp
